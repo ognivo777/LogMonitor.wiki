@@ -1,3 +1,5 @@
+There are two options.
+# Persistent: prlogging.xml
 ```
 	<appender name="ASYNC" class="com.pega.apache.log4j.AsyncAppender">
 		<param name="BufferSize" value="512"/>
@@ -16,4 +18,14 @@
 	<appender name="SOCKETHUB" class="com.pega.apache.log4j.net.SocketHubAppender">
 		<param name="Port" value="30332"/>
 	</appender>
+```
+
+# Until next system reboot: Runtime Activity java step:
+```
+com.pega.apache.log4j.net.SocketHubAppender appender = new com.pega.apache.log4j.net.SocketHubAppender();
+appender.setPort(30332);
+appender.setName("SOCKETHUB");
+appender.activateOptions();
+com.pega.apache.log4j.AsyncAppender asyncAppender = (com.pega.apache.log4j.AsyncAppender) com.pega.apache.log4j.Logger.getRootLogger().getAppender("ASYNC");
+asyncAppender.addAppender(appender);
 ```
